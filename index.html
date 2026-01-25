@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <title>Class Quiz</title>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="topSpacer"></div>
+        <div class="logoBadge">
+          <img
+            class="logoImage"
+            src="images/ClassQuizLogo.png"
+            alt="Class Quiz"
+          />
+        </div>
+        <div class="topSpacer"></div>
+      </header>
+
+      <div class="navRow">
+        <a class="pill navLink active" href="index.html">Download</a>
+        <a class="pill navLink" href="about.html">About</a>
+        <a class="pill navLink" href="privacy.html">Privacy</a>
+        <a class="pill navLink" href="terms.html">Terms</a>
+      </div>
+
+      <main class="game">
+        <section class="stage">
+          <div class="pageTitle">Class Quiz</div>
+          <div class="pageSub">
+            Learn student names fast using a Kamar class PDF
+          </div>
+
+          <div class="classList">
+            <div class="classCard">
+              <div>
+                <div class="className">Windows</div>
+                <div class="classMeta">EXE build</div>
+              </div>
+              <div class="cardActions">
+                <a
+                  class="primaryBtn smallBtn navLink"
+                  href="https://YOUR-R2-LINK/ClassQuiz-Windows.exe"
+                >
+                  Download
+                </a>
+              </div>
+            </div>
+
+            <div class="classCard">
+              <div>
+                <div class="className">macOS</div>
+                <div class="classMeta">DMG build</div>
+              </div>
+              <div class="cardActions">
+                <a
+                  class="primaryBtn smallBtn navLink"
+                  href="https://YOUR-R2-LINK/ClassQuiz-macOS.dmg"
+                >
+                  Download
+                </a>
+              </div>
+            </div>
+
+            <div class="contentCard">
+              <div class="promptTitle promptTitleLeft">Quick use</div>
+              <ol class="instructionList">
+                <li>Install the app</li>
+                <li>Open it</li>
+                <li>Load your Kamar class PDF</li>
+                <li>Pick a quiz type and play</li>
+              </ol>
+              <div class="localNotice">
+                Your file stays on your machine. Names and photos are processed
+                locally and never sent anywhere.
+              </div>
+              <p class="small">
+                Kamar is a third party system. Class Quiz is not affiliated with
+                Kamar.
+              </p>
+              <p class="small">
+                Support
+                <a class="navLink" href="mailto:will@wmm.co.nz"
+                  >will@wmm.co.nz</a
+                >
+              </p>
+            </div>
+          </div>
+
+          <div class="footerRow">© <span id="y"></span> Class Quiz</div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

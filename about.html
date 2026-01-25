@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <title>About | Class Quiz</title>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="topSpacer"></div>
+        <div class="logoBadge">
+          <img
+            class="logoImage"
+            src="images/ClassQuizLogo.png"
+            alt="Class Quiz"
+          />
+        </div>
+        <div class="topSpacer"></div>
+      </header>
+
+      <div class="navRow">
+        <a class="pill navLink" href="index.html">Download</a>
+        <a class="pill navLink active" href="about.html">About</a>
+        <a class="pill navLink" href="privacy.html">Privacy</a>
+        <a class="pill navLink" href="terms.html">Terms</a>
+      </div>
+
+      <main class="game">
+        <section class="stage">
+          <div class="pageTitle">About</div>
+          <div class="pageSub">
+            A simple quiz game for teachers to learn names fast
+          </div>
+
+          <div class="contentCard">
+            <p>
+              Class Quiz turns your class list PDF into a quick matching
+              game so you can lock in names early.
+            </p>
+
+            <h2>What it does</h2>
+            <ul>
+              <li>Uses the PDF you provide to generate quizzes</li>
+              <li>Lets you practise Photo to Names and Name to Photos</li>
+              <li>Keeps it fast and low effort</li>
+            </ul>
+
+            <h2>What it does not do</h2>
+            <ul>
+              <li>No uploading student data</li>
+              <li>No selling student data</li>
+              <li>No third party tracking</li>
+            </ul>
+
+            <p class="small">
+              Support
+              <a class="navLink" href="mailto:will@wmm.co.nz">will@wmm.co.nz</a>
+            </p>
+          </div>
+
+          <div class="footerRow">© <span id="y"></span> Class Quiz</div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>

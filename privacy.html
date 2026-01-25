@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="stylesheet" href="assets/style.css" />
+    <title>Privacy | Class Quiz</title>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="topSpacer"></div>
+        <div class="logoBadge">
+          <img
+            class="logoImage"
+            src="images/ClassQuizLogo.png"
+            alt="Class Quiz"
+          />
+        </div>
+        <div class="topSpacer"></div>
+      </header>
+
+      <div class="navRow">
+        <a class="pill navLink" href="index.html">Download</a>
+        <a class="pill navLink" href="about.html">About</a>
+        <a class="pill navLink active" href="privacy.html">Privacy</a>
+        <a class="pill navLink" href="terms.html">Terms</a>
+      </div>
+
+      <main class="game">
+        <section class="stage">
+          <div class="pageTitle">Privacy Policy</div>
+          <div class="pageSub">Last updated January 25, 2026</div>
+
+          <div class="contentCard">
+            <p>
+              Class Quiz is built to respect student privacy. It is designed to
+              work locally on your computer. It can run offline.
+            </p>
+
+            <h2>What the app uses</h2>
+            <p>
+              When you process a class PDF, the app may extract student names,
+              student photos, and class title info if included.
+            </p>
+
+            <h2>Where your data goes</h2>
+            <p>
+              Your data stays on your device. The app does not send your PDF,
+              names, or photos to a server controlled by us.
+            </p>
+            <p>
+              We do not collect, receive, or obtain any classroom data from you
+              in order to provide the app or enable its features.
+            </p>
+
+            <h2>Local storage</h2>
+            <p>
+              The app may save local quiz data like settings, progress, scores,
+              and cached images for speed. This stays on your computer.
+            </p>
+
+            <h2>Tracking</h2>
+            <p>No third party trackers. No advertising analytics.</p>
+
+            <h2>Your responsibility</h2>
+            <p>
+              Only process class PDFs you are allowed to use. Follow your school
+              policies and local privacy expectations.
+            </p>
+
+            <h2>Contact</h2>
+            <p class="small">
+              <a class="navLink" href="mailto:will@wmm.co.nz">will@wmm.co.nz</a>
+            </p>
+          </div>
+
+          <div class="footerRow">© <span id="y"></span> Class Quiz</div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      document.getElementById('y').textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
