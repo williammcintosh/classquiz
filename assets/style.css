@@ -2392,3 +2392,134 @@ main {
     align-items: flex-start;
   }
 }
+
+/* --- CREATOR & COFFEE --- */
+.footerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 24px;
+  padding: 18px 4px 0;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  color: var(--text-muted);
+}
+
+.footerCreator,
+.creatorActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.whoAmILink {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.whoAmILink:hover {
+  color: var(--text);
+}
+
+.coffeeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border: 1px solid var(--amber-border);
+  border-radius: 999px;
+  background: var(--amber-soft);
+  color: #854d0e;
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.coffeeBtn:hover {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  text-decoration: none;
+}
+
+.whoAmILink:focus-visible,
+.creatorAboutLink:focus-visible,
+.footerMeta a:focus-visible {
+  outline: 2px solid var(--emerald-dark);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.coffeeBtn:focus-visible {
+  outline: 2px solid var(--emerald-dark);
+  outline-offset: 3px;
+}
+
+.creatorCard {
+  margin-top: 8px;
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-subtle);
+}
+
+.creatorCard h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.creatorCard p {
+  margin: 0 0 10px;
+  color: var(--text-muted);
+  font-size: 14.5px;
+}
+
+.creatorActions {
+  margin-top: 16px;
+  gap: 12px 20px;
+}
+
+.creatorAboutLink {
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.creatorCard .coffeeBtn {
+  padding: 9px 17px;
+  font-size: 14px;
+}
+
+.wrap:has(#quizView:not(.hidden)) .footerRow {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .footerRow {
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .footerCreator {
+    justify-content: center;
+  }
+
+  .creatorCard {
+    padding: 18px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coffeeBtn {
+    transition: none;
+  }
+}
