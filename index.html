@@ -2,118 +2,725 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Class Quiz — Learn Student Names Locally</title>
+    <meta
+      name="description"
+      content="100% browser-only quiz game for teachers to learn student names from a KAMAR classlist PDF. Nothing is uploaded, stored on any server, or sent to AI."
+    />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316a34a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='34'%3ECQ%3C/text%3E%3C/svg%3E" />
     <link rel="stylesheet" href="assets/style.css" />
-    <title>Class Quiz</title>
   </head>
   <body>
     <div class="wrap">
       <header class="top">
-        <div class="topSpacer"></div>
-        <div class="logoBadge">
-          <img
-            class="logoImage"
-            src="images/ClassQuizLogo.png"
-            alt="Class Quiz"
-          />
+        <button id="logoStack" class="brandBtn" type="button" aria-label="Class Quiz Home">
+          <span class="logoBadge">
+            <img
+              class="logoImage"
+              src="images/ClassQuizLogo.png"
+              alt="Class Quiz"
+            />
+          </span>
+          <span class="logoTitle">Class Quiz</span>
+        </button>
+
+        <nav class="topNav" aria-label="Primary">
+          <a class="navItem active" href="index.html">Play</a>
+          <a class="navItem" href="about.html">About</a>
+          <a class="navItem" href="privacy.html">Privacy</a>
+          <a class="navItem" href="terms.html">Terms</a>
+        </nav>
+
+        <div class="topRight">
+          <button
+            id="soundToggleBtn"
+            class="iconBtn"
+            type="button"
+            aria-label="Mute sound effects"
+            title="Sound effects on"
+          >
+            <svg
+              id="soundOnIcon"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg
+              id="soundOffIcon"
+              class="hidden"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+          </button>
+          <button
+            id="settingsBtn"
+            class="iconBtn"
+            type="button"
+            aria-label="Quiz settings"
+            title="Quiz settings"
+          >
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"
+              ></path>
+            </svg>
+          </button>
         </div>
-        <div class="topSpacer"></div>
       </header>
 
-      <div class="navRow">
-        <a class="pill navLink active" href="index.html">Download</a>
-        <a class="pill navLink" href="about.html">About</a>
-        <a class="pill navLink" href="privacy.html">Privacy</a>
-        <a class="pill navLink" href="terms.html">Terms</a>
-      </div>
-
-      <main class="game">
+      <main>
         <section class="stage">
-          <div class="pageTitle">Class Quiz</div>
-          <div class="pageSub">
-            Learn student names fast using a Kamar class PDF
+          <!-- HOME VIEW -->
+          <div id="homeView">
+            <div class="heroIntro">
+              <div class="privacyChip">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                </svg>
+                <span>100% local in your browser · Zero uploads · Zero AI</span>
+              </div>
+              <h1 class="heroTitle">Learn every student's name fast.</h1>
+              <p class="heroSub">
+                Drop in your KAMAR classlist PDF and practise with guided waves, classroom grids, flashcards, and speed runs — nothing ever leaves your device.
+              </p>
+              <div class="homeActions">
+                <button id="createClassBtn" class="primaryBtn" type="button">
+                  Load Classlist PDF
+                </button>
+                <button id="tryExampleBtn" class="secondaryBtn" type="button">
+                  Try Example Class
+                </button>
+              </div>
+            </div>
+
+            <div class="storageBar">
+              <div class="storageInfo">
+                <label class="toggleLabel" for="rememberToggle">
+                  <input type="checkbox" id="rememberToggle" />
+                  <span>Remember classes on this device</span>
+                </label>
+                <div class="storageMeta" id="storageStatusText">
+                  Memory-only by default — closing this tab wipes everything.
+                </div>
+              </div>
+              <button
+                id="clearSavedBtn"
+                class="secondaryBtn smallBtn dangerTextBtn hidden"
+                type="button"
+              >
+                Clear saved
+              </button>
+            </div>
+
+            <div class="toast" id="homeToast"></div>
+
+            <div class="sectionHeader">
+              <h2 class="sectionTitle">Your Classes</h2>
+            </div>
+            <div id="classList" class="classList"></div>
           </div>
 
-          <div class="classList">
-            <div class="classCard">
-              <div>
-                <div class="className">Windows</div>
-                <div class="classMeta">EXE build</div>
-              </div>
-              <div class="cardActions">
-                <a
-                  class="primaryBtn smallBtn navLink"
-                  href="https://pub-8bb1a468d4254f1499a947cd610b9342.r2.dev/ClassQuiz.exe"
-                >
-                  Download
-                </a>
+          <!-- PROCESS PDF VIEW -->
+          <div id="processView" class="hidden">
+            <div class="viewTopRow">
+              <button id="backToHomeFromProcess" class="ghostBackBtn" type="button">
+                &larr; Home
+              </button>
+              <h2 class="sectionTitle">Load a KAMAR Classlist PDF</h2>
+            </div>
+
+            <div class="instructions">
+              <button
+                id="instructionsToggle"
+                class="instructionsToggle"
+                type="button"
+                aria-expanded="false"
+              >
+                <span>How do I export my classlist PDF from KAMAR?</span>
+                <span aria-hidden="true">▾</span>
+              </button>
+              <div id="instructionsDrawer" class="instructionsDrawer hidden">
+                <p class="guideIntro">
+                  Class Quiz auto-detects <strong>all 5 KAMAR photo PDF formats</strong>:
+                  <strong>ID Cards</strong>, <strong>Photos (Small, No Header)</strong>,
+                  <strong>Photos (Small)</strong>, <strong>Photos (Medium)</strong>, and
+                  <strong>Photos (Large)</strong>.
+                </p>
+                <div class="guideRoute">
+                  <div class="guideRouteTitle">Option A — KAMAR Reporting (recommended)</div>
+                  <ol class="instructionList">
+                    <li>
+                      Open <strong>Reporting &rarr; Student Lists &rarr; Photos &amp; Barcodes</strong>.
+                    </li>
+                    <li>
+                      Choose any of the 5 photo layouts (<strong>ID Cards</strong>,
+                      <strong>Photos (Small, No Header)</strong>, <strong>Photos (Small)</strong>,
+                      <strong>Photos (Medium)</strong>, or <strong>Photos (Large)</strong>).
+                    </li>
+                    <li>
+                      Click <strong>Print</strong> (or export to PDF) and save the PDF to your computer.
+                    </li>
+                  </ol>
+                  <div class="guideScreenshots">
+                    <figure class="guideFig">
+                      <img src="images/kamar-step-1.png" alt="KAMAR Reporting Student Lists menu" loading="lazy" />
+                      <figcaption>1. Reporting &rarr; Student Lists</figcaption>
+                    </figure>
+                    <figure class="guideFig">
+                      <img src="images/kamar-step-2.png" alt="KAMAR Photos and Barcodes option" loading="lazy" />
+                      <figcaption>2. Photos &amp; Barcodes</figcaption>
+                    </figure>
+                    <figure class="guideFig">
+                      <img src="images/kamar-step-3.png" alt="KAMAR 5 supported photo PDF formats" loading="lazy" />
+                      <figcaption>3. Pick any of the 5 photo formats</figcaption>
+                    </figure>
+                  </div>
+                </div>
+                <div class="guideRoute">
+                  <div class="guideRouteTitle">Option B — KAMAR Class Lists</div>
+                  <ol class="instructionList">
+                    <li>
+                      Go to <strong>Teachers &rarr; Details &rarr; Class Lists</strong>, select your class,
+                      then click <strong>Actions</strong> and export any of the 5 photo PDF options.
+                    </li>
+                  </ol>
+                </div>
               </div>
             </div>
 
-            <div class="classCard">
-              <div>
-                <div class="className">macOS</div>
-                <div class="classMeta">DMG build</div>
+            <div id="dropZone" class="dropZone">
+              <input
+                id="pdfInput"
+                type="file"
+                accept="application/pdf,.pdf"
+                class="fileInput"
+              />
+              <div class="dropIcon" aria-hidden="true">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="12" y1="18" x2="12" y2="12"></line>
+                  <polyline points="9 15 12 12 15 15"></polyline>
+                </svg>
               </div>
-              <div class="cardActions">
-                <a
-                  class="primaryBtn smallBtn navLink"
-                  href="https://pub-8bb1a468d4254f1499a947cd610b9342.r2.dev/NameGameQuiz.dmg"
-                >
-                  Download
-                </a>
-              </div>
+              <label for="pdfInput" class="primaryBtn fileBtn">
+                Choose Classlist PDF
+              </label>
+              <div id="fileName" class="fileName">or drag and drop your KAMAR PDF here</div>
             </div>
 
-            <div class="classCard">
-              <div>
-                <div class="className">Example Classlist</div>
-                <div class="classMeta">PDF</div>
-              </div>
-              <div class="cardActions">
-                <a
-                  class="primaryBtn smallBtn navLink"
-                  href="https://pub-8bb1a468d4254f1499a947cd610b9342.r2.dev/12SOC-NZP-2026-prime.pdf"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  Download
-                </a>
-              </div>
+            <div id="classNameSection" class="classNameSection hidden">
+              <label class="nameLabel" for="classNameInput">Class name</label>
+              <input
+                id="classNameInput"
+                class="inputField"
+                type="text"
+                placeholder="e.g. 11MAT-WMM-2026"
+              />
+              <button id="processBtn" class="primaryBtn" type="button" disabled>
+                Process PDF Locally
+              </button>
             </div>
 
-            <div class="contentCard">
-              <div class="promptTitle promptTitleLeft">Quick use</div>
-              <ol class="instructionList">
-                <li>Install the app</li>
-                <li>Open it</li>
-                <li>Load your Kamar class PDF</li>
-                <li>Pick a quiz type and play</li>
-              </ol>
-              <div class="localNotice">
-                Your file stays on your machine. Names and photos are processed
-                locally and never sent anywhere.
-              </div>
-              <p class="small">
-                Kamar is a third party system. Class Quiz is not affiliated with
-                Kamar.
-              </p>
-              <p class="small">
-                Support
-                <a class="navLink" href="mailto:will@wmm.co.nz"
-                  >will@wmm.co.nz</a
-                >
-              </p>
+            <div class="toast" id="processToast"></div>
+
+            <div class="privacyNote">
+              Processed 100% locally using self-hosted PDF.js. You can disconnect Wi-Fi after loading this page and everything still works.
             </div>
           </div>
 
-          <div class="footerRow">© <span id="y"></span> Class Quiz</div>
+          <!-- ROSTER PREVIEW VIEW -->
+          <div id="previewView" class="hidden">
+            <div class="previewHeaderRow">
+              <div>
+                <h2 class="sectionTitle" id="previewTitle">Class Roster</h2>
+                <div class="previewMeta" id="previewMeta"></div>
+              </div>
+              <div class="previewHeaderBtns">
+                <button id="previewRenameBtn" class="secondaryBtn smallBtn" type="button">
+                  Rename
+                </button>
+                <button id="previewStartBtn" class="primaryBtn smallBtn" type="button">
+                  Start Practice &rarr;
+                </button>
+              </div>
+            </div>
+
+            <div class="rosterTip">
+              Tip: Add a private memory hook (e.g. "front left", "glasses") to any student — it appears automatically whenever you miss them or flip their flashcard.
+            </div>
+
+            <div class="warningBanner hidden" id="previewWarnings"></div>
+            <div class="rosterGrid" id="previewGrid"></div>
+
+            <div class="viewActions">
+              <button id="previewHomeBtn" class="ghostBackBtn" type="button">
+                &larr; Home
+              </button>
+            </div>
+          </div>
+
+          <!-- MODE PICKER VIEW -->
+          <div id="modeView" class="hidden">
+            <div class="modeTopBar">
+              <div class="modeTopLeft">
+                <button id="backToHomeFromMode" class="ghostBackBtn" type="button">
+                  &larr; Classes
+                </button>
+                <div class="modeClassHeading">
+                  <h2 class="sectionTitle" id="modeClassLabel">Choose how to practise</h2>
+                </div>
+              </div>
+              <div class="modeTopControls">
+                <label class="toggleLabel compactToggle" for="firstNameOnlyToggle" title="Auto-adds last initial for duplicate first names">
+                  <input type="checkbox" id="firstNameOnlyToggle" />
+                  <span>First names only</span>
+                </label>
+                <button id="modeRosterBtn" class="linkBtn" type="button">
+                  Roster &amp; Notes
+                </button>
+              </div>
+            </div>
+
+            <!-- 1. HERO CARD: LEARN MODE -->
+            <div class="learnHeroCard" id="modeFeaturedWrap">
+              <div class="learnHeroTop">
+                <div class="learnHeroTitleGroup">
+                  <span class="heroPill">Recommended</span>
+                  <h3 class="learnHeroTitle">Learn Mode</h3>
+                  <p class="learnHeroSub">
+                    Guided waves of 6: Multiple Choice &rarr; Match Pairs &rarr; Type the Name, recycling misses until they stick.
+                  </p>
+                </div>
+                <button id="modeLearn" class="primaryBtn learnStartBtn" type="button">
+                  Start Learn Mode
+                </button>
+              </div>
+              <div class="masteryBox" id="modeMasteryBox">
+                <div class="masterySummary">
+                  <span id="modeMasteryText">0 / 0 mastered</span>
+                  <button id="resetMasteryBtn" class="linkBtn hidden" type="button">
+                    Reset mastery
+                  </button>
+                </div>
+                <progress
+                  id="modeMasteryBar"
+                  class="masteryBar"
+                  value="0"
+                  max="1"
+                  aria-label="Class mastery progress"
+                ></progress>
+              </div>
+            </div>
+
+            <!-- 2. CONTEXTUAL PILL: LOOKALIKE SHOWDOWN (only visible when confusion pairs exist) -->
+            <div id="modeShowdownWrap" class="showdownWrap hidden">
+              <button id="modeShowdown" class="showdownPillBtn" type="button">
+                <span class="showdownLeft">
+                  <span class="showdownBolt" aria-hidden="true">⚡</span>
+                  <span class="showdownCopy">
+                    <span class="showdownTitle">Lookalike Showdown</span>
+                    <span class="showdownSub" id="modeShowdownBadge">Mix-up pairs ready</span>
+                  </span>
+                </span>
+                <span class="showdownArrow" aria-hidden="true">Practise &rarr;</span>
+              </button>
+            </div>
+
+            <!-- 3. CLEAN QUICK PRACTICE GRID -->
+            <div class="quickSectionLabel">Quick Practice</div>
+            <div class="modeGrid">
+              <button id="modeFindRoom" class="modeCard" type="button">
+                <span class="modeIcon toneEmerald" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="3" width="7" height="7" rx="1.5"></rect>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                  </svg>
+                </span>
+                <span class="modeCardBody">
+                  <span class="modeMain">Find in the Room</span>
+                  <span class="modeSub">Spot faces in a classroom grid</span>
+                </span>
+              </button>
+
+              <button id="modeSpeedBlitz" class="modeCard" type="button">
+                <span class="modeIcon toneAmber" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                  </svg>
+                </span>
+                <span class="modeCardBody">
+                  <span class="modeTitleInline">
+                    <span class="modeMain">Speed Blitz</span>
+                    <span id="blitzBestBadge" class="miniBadge hidden"></span>
+                  </span>
+                  <span class="modeSub">60-second rapid-fire high score</span>
+                </span>
+              </button>
+
+              <button id="modeFlashcards" class="modeCard" type="button">
+                <span class="modeIcon toneIndigo" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="2.5"></rect>
+                    <path d="M9 12h6"></path>
+                    <path d="M12 9l3 3-3 3"></path>
+                  </svg>
+                </span>
+                <span class="modeCardBody">
+                  <span class="modeMain">Swipe Flashcards</span>
+                  <span class="modeSub">Flip &amp; sort at your own pace</span>
+                </span>
+              </button>
+
+              <button id="modeMatchPairs" class="modeCard" type="button">
+                <span class="modeIcon toneEmerald" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                  </svg>
+                </span>
+                <span class="modeCardBody">
+                  <span class="modeMain">Match Pairs</span>
+                  <span class="modeSub">Tap matching photos and names</span>
+                </span>
+              </button>
+
+              <button id="modeTypeName" class="modeCard" type="button">
+                <span class="modeIcon toneSlate" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                    <path d="M6 9h.01M10 9h.01M14 9h.01M18 9h.01M8 13h8"></path>
+                  </svg>
+                </span>
+                <span class="modeCardBody">
+                  <span class="modeMain">Type the Name</span>
+                  <span class="modeSub">Keyboard recall with hints</span>
+                </span>
+              </button>
+
+              <button id="modePhotoName" class="modeCard" type="button">
+                <span class="modeIcon toneSlate" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="3"></rect>
+                    <circle cx="12" cy="10" r="3"></circle>
+                    <path d="M7 19c1.2-2.5 3-3.5 5-3.5s3.8 1 5 3.5"></path>
+                  </svg>
+                </span>
+                <span class="modeCardBody">
+                  <span class="modeMain">Photo &rarr; Name</span>
+                  <span class="modeSub">Classic multiple choice</span>
+                </span>
+              </button>
+
+              <button id="modeNamePhoto" class="modeCard" type="button">
+                <span class="modeIcon toneSlate" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 6h16"></path>
+                    <path d="M4 10h10"></path>
+                    <rect x="3" y="14" width="7" height="7" rx="1.5"></rect>
+                    <rect x="14" y="14" width="7" height="7" rx="1.5"></rect>
+                  </svg>
+                </span>
+                <span class="modeCardBody">
+                  <span class="modeMain">Name &rarr; Photo</span>
+                  <span class="modeSub">Pick the matching face</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <!-- UNIFIED QUIZ VIEW -->
+          <div id="quizView" class="hidden">
+            <div class="quizHeaderBar">
+              <button id="quizBackBtn" class="ghostBackBtn compactBack" type="button" aria-label="Back">
+                &larr; Exit
+              </button>
+
+              <div class="quizProgressWrap">
+                <progress
+                  id="quizProgressBar"
+                  class="quizProgressBar"
+                  value="0"
+                  max="100"
+                  aria-label="Quiz progress"
+                ></progress>
+              </div>
+
+              <div class="hud" id="hud">
+                <div class="pill blitzTimerPill hidden" id="blitzTimerPill">
+                  <span id="blitzTimerText">1:00</span>
+                </div>
+                <div class="pill streakPill hidden" id="streakPill" title="Current streak">
+                  <svg
+                    class="flameIcon"
+                    width="14"
+                    height="14"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2c.4 3.4-1.6 5.2-2.8 6.8-.9 1.2-1.4 2.3-1.4 3.7 0 2.3 1.9 4.2 4.2 4.2s4.2-1.9 4.2-4.2c0-1.6-.8-3.1-2-4.2.5 1.4.1 2.7-.8 3.4.3-2.5-.3-5.7-1.4-9.7zM12 22c-4.4 0-8-3.5-8-7.9 0-3.1 1.8-6 4.4-8.4.3 1.5.1 2.8-.6 3.9 1.9-1.9 3.6-4.4 3.7-7.6 3.9 2.4 8.5 6.8 8.5 12.1 0 4.4-3.6 7.9-8 7.9z"></path>
+                  </svg>
+                  <span id="streakCount">0</span>
+                </div>
+                <div class="pill" id="hudProgressPill">
+                  <span id="progress">0/0</span>
+                </div>
+                <div class="pill" id="hudRightPill">
+                  <em id="hudRightLabel" class="hudLabel">score</em>
+                  <span id="correct">0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="quizMetaRow">
+              <div id="quizClassName" class="quizClassName"></div>
+              <div id="learnStageBadge" class="stageBadge hidden"></div>
+            </div>
+
+            <!-- Classic / Learn / Blitz Photo + Prompt -->
+            <div class="photoFrame" id="photoFrame">
+              <img id="photo" alt="Student photo" />
+            </div>
+
+            <div class="prompt" id="quizPrompt">
+              <div class="promptTitle" id="promptTitle">Who is this?</div>
+              <div class="promptSub" id="promptSub">Tap the matching name</div>
+              <div class="nameTarget hidden" id="nameTarget"></div>
+            </div>
+
+            <!-- Multiple Choice Stage -->
+            <div class="answers" id="answers"></div>
+
+            <!-- Match Pairs Stage -->
+            <div id="matchBoard" class="matchBoard hidden">
+              <div class="matchCol">
+                <div class="matchColLabel">Photos</div>
+                <div id="matchPhotos" class="matchList"></div>
+              </div>
+              <div class="matchCol">
+                <div class="matchColLabel">Names</div>
+                <div id="matchNames" class="matchList"></div>
+              </div>
+            </div>
+
+            <!-- Type the Name Stage -->
+            <div id="typeStage" class="typeStage hidden">
+              <form id="typeForm" class="typeForm" autocomplete="off">
+                <div class="typeInputRow">
+                  <input
+                    id="typeInput"
+                    class="inputField typeInput"
+                    type="text"
+                    placeholder="Type student name…"
+                    autocomplete="off"
+                    autocapitalize="words"
+                    spellcheck="false"
+                  />
+                  <button id="typeSubmitBtn" type="submit" class="primaryBtn">
+                    Check
+                  </button>
+                </div>
+                <div class="typeHelpers">
+                  <button id="typeHintBtn" type="button" class="secondaryBtn smallBtn">
+                    Hint
+                  </button>
+                  <button id="typeRevealBtn" type="button" class="secondaryBtn smallBtn">
+                    Show answer
+                  </button>
+                  <span id="typeHintPreview" class="hintPreview"></span>
+                </div>
+              </form>
+            </div>
+
+            <!-- Find in the Room Stage -->
+            <div id="findRoomStage" class="findRoomStage hidden">
+              <div class="findRoomHeader">
+                <div class="findRoomPrompt" id="findRoomPrompt">Find</div>
+                <div class="findRoomTarget" id="findRoomTarget"></div>
+                <div class="findRoomSub" id="findRoomSub">Tap their face in the grid</div>
+              </div>
+              <div id="findRoomGrid" class="findRoomGrid"></div>
+            </div>
+
+            <!-- Swipe Flashcards Stage -->
+            <div id="flashcardStage" class="flashcardStage hidden">
+              <div
+                id="flashcardCard"
+                class="flashcardCard"
+                role="button"
+                tabindex="0"
+                aria-label="Flip flashcard"
+              >
+                <div id="flashcardFront" class="flashcardFace flashcardFront">
+                  <div class="flashcardPortraitWrap">
+                    <img id="flashcardPhoto" alt="Student portrait" />
+                  </div>
+                  <div class="flashcardHint">Tap card or press Space to reveal</div>
+                </div>
+                <div id="flashcardBack" class="flashcardFace flashcardBack hidden">
+                  <div class="flashcardBackPortrait">
+                    <img id="flashcardBackPhoto" alt="Student portrait" />
+                  </div>
+                  <div id="flashcardName" class="flashcardName"></div>
+                  <div id="flashcardCue" class="cuePill hidden"></div>
+                  <button id="flashcardNoteBtn" class="linkBtn smallLink" type="button">
+                    + Add memory hook
+                  </button>
+                </div>
+              </div>
+
+              <div id="flashcardActions" class="flashcardActions hidden">
+                <button id="flashStillBtn" class="secondaryBtn flashStillBtn" type="button">
+                  &larr; Still learning
+                </button>
+                <button id="flashGotItBtn" class="primaryBtn flashGotItBtn" type="button">
+                  Got it &rarr;
+                </button>
+              </div>
+            </div>
+
+            <!-- Lookalike Showdown Stage -->
+            <div id="showdownStage" class="showdownStage hidden">
+              <div class="showdownHeader">
+                <div class="showdownKicker">Lookalike Showdown</div>
+                <div class="showdownTarget" id="showdownTarget"></div>
+                <div class="showdownSub" id="showdownSub">Tap the matching student (or press 1 / 2)</div>
+              </div>
+              <div id="showdownCards" class="showdownCards"></div>
+            </div>
+
+            <!-- Wave Complete Banner (Learn Mode) -->
+            <div id="waveBanner" class="waveBanner hidden">
+              <div class="waveCard">
+                <div class="waveBadge">Wave Complete</div>
+                <div class="waveTitle" id="waveTitle">Wave 1 complete!</div>
+                <div class="waveSub" id="waveSub"></div>
+                <progress
+                  id="waveMasteryBar"
+                  class="masteryBar"
+                  value="0"
+                  max="100"
+                  aria-label="Class mastery"
+                ></progress>
+                <div class="viewActions">
+                  <button id="nextWaveBtn" class="primaryBtn" type="button">
+                    Next Wave &rarr;
+                  </button>
+                  <button id="waveHomeBtn" class="secondaryBtn" type="button">
+                    Choose Mode
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Feedback & Private Memory Hook Cue Bar -->
+            <div class="toast" id="toast"></div>
+            <div id="quizCueBar" class="quizCueBar hidden">
+              <span id="quizCueText" class="cuePill hidden"></span>
+              <button id="quizAddNoteBtn" class="linkBtn smallLink" type="button">
+                + Add memory hook
+              </button>
+            </div>
+          </div>
+
+          <!-- RESULTS VIEW -->
+          <div id="endView" class="hidden">
+            <div id="confettiContainer" class="confettiContainer hidden"></div>
+            <div id="endNewBestBadge" class="newBestBadge hidden">🏆 New Personal Best!</div>
+            <div class="endTitle" id="endTitle">Results</div>
+            <div class="endStats" id="endStats"></div>
+            <div class="endList" id="endList"></div>
+            <div class="viewActions">
+              <button id="replayMissedBtn" class="primaryBtn hidden" type="button">
+                Replay Missed
+              </button>
+              <button id="practiceMixupsBtn" class="indigoBtn hidden" type="button">
+                ⚡ Practice Mix-ups
+              </button>
+              <button id="restartBtn" class="secondaryBtn" type="button">
+                Go Again
+              </button>
+              <button id="endModeBtn" class="secondaryBtn" type="button">
+                Choose Mode
+              </button>
+              <button id="endHomeBtn" class="ghostBackBtn" type="button">
+                &larr; Home
+              </button>
+            </div>
+          </div>
         </section>
       </main>
+
+      <footer class="footerRow">
+        © <span id="y"></span> Class Quiz · 100% Local · Open Source (MIT) on
+        <a
+          href="https://github.com/williammcintosh/classquiz"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub</a
+        >
+      </footer>
     </div>
 
-    <script>
-      document.getElementById('y').textContent = new Date().getFullYear();
-    </script>
+    <!-- MODAL -->
+    <div id="modalOverlay" class="modalOverlay hidden" aria-hidden="true">
+      <div
+        class="modalCard"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+      >
+        <div class="modalTitle" id="modalTitle"></div>
+        <div class="modalBody" id="modalBody"></div>
+        <div class="modalActions">
+          <button id="modalCancelBtn" class="secondaryBtn smallBtn" type="button">
+            Cancel
+          </button>
+          <button id="modalConfirmBtn" class="primaryBtn smallBtn" type="button">
+            Confirm
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="js/app.js"></script>
+    <script src="js/year.js"></script>
   </body>
 </html>

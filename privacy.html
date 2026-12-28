@@ -2,86 +2,113 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="stylesheet" href="assets/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Privacy | Class Quiz</title>
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="stylesheet" href="assets/style.css" />
   </head>
   <body>
     <div class="wrap">
       <header class="top">
         <div class="topSpacer"></div>
-        <div class="logoBadge">
-          <img
-            class="logoImage"
-            src="images/ClassQuizLogo.png"
-            alt="Class Quiz"
-          />
+        <div class="logoStack">
+          <div class="logoBadge">
+            <img
+              class="logoImage"
+              src="images/ClassQuizLogo.png"
+              alt="Class Quiz"
+            />
+          </div>
+          <div class="logoTitle">Class Quiz</div>
         </div>
         <div class="topSpacer"></div>
       </header>
 
-      <div class="navRow">
-        <a class="pill navLink" href="index.html">Download</a>
+      <nav class="navRow" aria-label="Primary">
+        <a class="pill navLink" href="index.html">App</a>
         <a class="pill navLink" href="about.html">About</a>
         <a class="pill navLink active" href="privacy.html">Privacy</a>
-        <a class="pill navLink" href="terms.html">Terms</a>
-      </div>
+        <a class="pill navLink" href="terms.html">MIT License &amp; Terms</a>
+        <a
+          class="pill navLink"
+          href="https://github.com/williammcintosh/classquiz"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open Source on GitHub ↗</a
+        >
+      </nav>
 
-      <main class="game">
+      <main>
         <section class="stage">
           <div class="pageTitle">Privacy Policy</div>
-          <div class="pageSub">Last updated January 25, 2026</div>
-
-          <div class="contentCard">
-            <p>
-              Class Quiz is built to respect student privacy. It is designed to
-              work locally on your computer. It can run offline.
-            </p>
-
-            <h2>What the app uses</h2>
-            <p>
-              When you process a class PDF, the app may extract student names,
-              student photos, and class title info if included.
-            </p>
-
-            <h2>Where your data goes</h2>
-            <p>
-              Your data stays on your device. The app does not send your PDF,
-              names, or photos to a server controlled by us.
-            </p>
-            <p>
-              We do not collect, receive, or obtain any classroom data from you
-              in order to provide the app or enable its features.
-            </p>
-
-            <h2>Local storage</h2>
-            <p>
-              The app may save local quiz data like settings, progress, scores,
-              and cached images for speed. This stays on your computer.
-            </p>
-
-            <h2>Tracking</h2>
-            <p>No third party trackers. No advertising analytics.</p>
-
-            <h2>Your responsibility</h2>
-            <p>
-              Only process class PDFs you are allowed to use. Follow your school
-              policies and local privacy expectations.
-            </p>
-
-            <h2>Contact</h2>
-            <p class="small">
-              <a class="navLink" href="mailto:will@wmm.co.nz">will@wmm.co.nz</a>
-            </p>
+          <div class="pageSub">
+            Student data never leaves your browser—enforced technically, not
+            just promised
           </div>
 
-          <div class="footerRow">© <span id="y"></span> Class Quiz</div>
+          <div class="contentCard">
+            <h2>1. Zero server-side processing</h2>
+            <p>
+              Class Quiz is a static website with no backend server, no
+              database, no AI APIs, and no analytics scripts. When you select a
+              classlist PDF, it is read and parsed exclusively inside your own
+              web browser using self-hosted JavaScript.
+            </p>
+
+            <h2>2. Browser-enforced Content Security Policy</h2>
+            <p>
+              This site ships a strict HTTP
+              <code>Content-Security-Policy</code> header
+              (<code>default-src 'none'; script-src 'self'; connect-src 'self'; form-action 'none'</code>).
+              The browser itself blocks any third-party scripts, trackers, or
+              outbound uploads.
+            </p>
+
+            <h2>3. Memory-only by default</h2>
+            <p>
+              By default, extracted student names and cropped photos live only
+              in temporary browser memory (RAM). Closing or refreshing the tab
+              wipes them immediately. This is the safest option on shared school
+              computers.
+            </p>
+
+            <h2>4. Optional local device storage</h2>
+            <p>
+              If you explicitly turn on
+              <strong>Remember classes on this device</strong>, Class Quiz saves
+              only the extracted class name, student names, and cropped photo
+              images into your browser’s local IndexedDB storage. The raw PDF
+              file is <strong>never</strong> stored. You can wipe all saved data
+              at any time with the one-click
+              <strong>Clear saved classes</strong> button or by clearing your
+              browser site data.
+            </p>
+
+            <h2>5. Contact &amp; Audit</h2>
+            <p>
+              Inspect the exact code running in your browser at
+              <a
+                href="https://github.com/williammcintosh/classquiz"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://github.com/williammcintosh/classquiz</a
+              >. Questions? Email
+              <a href="mailto:will@wmm.co.nz">will@wmm.co.nz</a>.
+            </p>
+          </div>
         </section>
       </main>
-    </div>
 
-    <script>
-      document.getElementById('y').textContent = new Date().getFullYear();
-    </script>
+      <footer class="footerRow">
+        © <span id="y"></span> Class Quiz · Open Source (MIT) on
+        <a
+          href="https://github.com/williammcintosh/classquiz"
+          target="_blank"
+          rel="noopener noreferrer"
+          >github.com/williammcintosh/classquiz</a
+        >
+      </footer>
+    </div>
+    <script src="js/year.js"></script>
   </body>
 </html>

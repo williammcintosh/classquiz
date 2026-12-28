@@ -2,71 +2,172 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="stylesheet" href="assets/style.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>About | Class Quiz</title>
+    <link rel="icon" type="image/png" href="icon.png" />
+    <link rel="stylesheet" href="assets/style.css" />
   </head>
   <body>
     <div class="wrap">
       <header class="top">
         <div class="topSpacer"></div>
-        <div class="logoBadge">
-          <img
-            class="logoImage"
-            src="images/ClassQuizLogo.png"
-            alt="Class Quiz"
-          />
+        <div class="logoStack">
+          <div class="logoBadge">
+            <img
+              class="logoImage"
+              src="images/ClassQuizLogo.png"
+              alt="Class Quiz"
+            />
+          </div>
+          <div class="logoTitle">Class Quiz</div>
         </div>
         <div class="topSpacer"></div>
       </header>
 
-      <div class="navRow">
-        <a class="pill navLink" href="index.html">Download</a>
+      <nav class="navRow" aria-label="Primary">
+        <a class="pill navLink" href="index.html">App</a>
         <a class="pill navLink active" href="about.html">About</a>
         <a class="pill navLink" href="privacy.html">Privacy</a>
-        <a class="pill navLink" href="terms.html">Terms</a>
-      </div>
+        <a class="pill navLink" href="terms.html">MIT License &amp; Terms</a>
+        <a
+          class="pill navLink"
+          href="https://github.com/williammcintosh/classquiz"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Open Source on GitHub ↗</a
+        >
+      </nav>
 
-      <main class="game">
+      <main>
         <section class="stage">
-          <div class="pageTitle">About</div>
+          <div class="pageTitle">About Class Quiz</div>
           <div class="pageSub">
-            A simple quiz game for teachers to learn names fast
+            A 100% client-side, open-source quiz app for NZ teachers to learn
+            student names fast
           </div>
 
           <div class="contentCard">
+            <h2>How it works</h2>
             <p>
-              Class Quiz turns your class list PDF into a quick matching
-              game so you can lock in names early.
+              Class Quiz runs entirely inside your web browser using a
+              self-hosted copy of PDF.js. When you choose a KAMAR classlist PDF
+              (Small, Medium, or Large photo layout), the browser extracts
+              student names and cropped photos locally in memory—with zero AI,
+              zero backend servers, and zero uploads.
             </p>
 
             <h2>What it does</h2>
             <ul>
-              <li>Uses the PDF you provide to generate quizzes</li>
-              <li>Lets you practise Photo to Names and Name to Photos</li>
-              <li>Keeps it fast and low effort</li>
+              <li>
+                Matches student photos and names from KAMAR classlist PDFs
+                (Small, Medium, and Large layouts)
+              </li>
+              <li>
+                Lets you practise both <strong>Photo → Names</strong> and
+                <strong>Name → Photos</strong>, plus replay missed students
+              </li>
+              <li>
+                Keeps everything in memory by default (closing the tab wipes it),
+                with an optional opt-in toggle to remember extracted classes on
+                your own device
+              </li>
             </ul>
 
-            <h2>What it does not do</h2>
+                        <h2>How to export your classlist PDF from KAMAR</h2>
+            <p>
+              Class Quiz automatically detects all 5 KAMAR photo PDF formats:
+              <strong>ID Cards</strong>, <strong>Photos (Small, No Header)</strong>,
+              <strong>Photos (Small)</strong>, <strong>Photos (Medium)</strong>, and
+              <strong>Photos (Large)</strong>.
+            </p>
             <ul>
-              <li>No uploading student data</li>
-              <li>No selling student data</li>
-              <li>No third party tracking</li>
+              <li>
+                <strong>KAMAR Web (Photos &amp; Barcodes):</strong> Go to
+                <strong>Reporting &rarr; Student Lists &rarr; Photos &amp; Barcodes</strong>,
+                filter your class, click <strong>Actions</strong>, pick any of the 5 photo
+                formats, click <strong>PDF</strong>, and download the generated
+                <code>StudentList_&hellip;.pdf</code> file.
+              </li>
+              <li>
+                <strong>Class Lists:</strong> Go to
+                <strong>Teachers &rarr; Details &rarr; Class Lists</strong>, pick your class,
+                click <strong>Actions</strong>, and export any photo PDF option.
+              </li>
             </ul>
+            <div class="guideScreenshots">
+              <figure class="guideFigure guideFigureWide">
+                <img
+                  src="images/kamar-step-1.png"
+                  alt="KAMAR Web navigation: Reporting to Student Lists to Photos and Barcodes tab"
+                  loading="lazy"
+                />
+                <figcaption>1. Reporting &rarr; Student Lists &rarr; Photos &amp; Barcodes</figcaption>
+              </figure>
+              <figure class="guideFigure">
+                <img
+                  src="images/kamar-step-2.png"
+                  alt="KAMAR Web Actions menu listing ID Cards and all four Photos export sizes with the PDF button"
+                  loading="lazy"
+                />
+                <figcaption>2. Actions &rarr; pick any of the 5 photo formats &rarr; PDF</figcaption>
+              </figure>
+              <figure class="guideFigure">
+                <img
+                  src="images/kamar-step-3.png"
+                  alt="KAMAR Web Download Files popup showing the StudentList PDF download button"
+                  loading="lazy"
+                />
+                <figcaption>3. Click the generated StudentList PDF to download</figcaption>
+              </figure>
+            </div>
 
-            <p class="small">
-              Support
-              <a class="navLink" href="mailto:will@wmm.co.nz">will@wmm.co.nz</a>
+            <h2>How to verify zero uploads yourself</h2>
+            <ol>
+              <li>
+                Open your browser’s <strong>Developer Tools</strong> (F12 or
+                Cmd+Option+I) and select the <strong>Network</strong> tab.
+              </li>
+              <li>Click the clear icon (⊘) in the Network tab.</li>
+              <li>
+                (Optional) Disconnect from Wi-Fi or tick <strong>Offline</strong>
+                in DevTools.
+              </li>
+              <li>
+                Load your classlist PDF and play a full quiz. You will see
+                <strong>0 network requests</strong>.
+              </li>
+            </ol>
+
+            <h2>Open Source</h2>
+            <p>
+              The full source code is publicly auditable under the MIT License
+              at
+              <a
+                href="https://github.com/williammcintosh/classquiz"
+                target="_blank"
+                rel="noopener noreferrer"
+                >https://github.com/williammcintosh/classquiz</a
+              >.
+            </p>
+
+            <p>
+              Support:
+              <a href="mailto:will@wmm.co.nz">will@wmm.co.nz</a>
             </p>
           </div>
-
-          <div class="footerRow">© <span id="y"></span> Class Quiz</div>
         </section>
       </main>
-    </div>
 
-    <script>
-      document.getElementById('y').textContent = new Date().getFullYear();
-    </script>
+      <footer class="footerRow">
+        © <span id="y"></span> Class Quiz · Open Source (MIT) on
+        <a
+          href="https://github.com/williammcintosh/classquiz"
+          target="_blank"
+          rel="noopener noreferrer"
+          >github.com/williammcintosh/classquiz</a
+        >
+      </footer>
+    </div>
+    <script src="js/year.js"></script>
   </body>
 </html>

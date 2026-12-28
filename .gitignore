@@ -1,0 +1,8 @@
+*.pdf
+!assets/example-classlist.pdf
+.DS_Store
+Thumbs.db
+node_modules/
+.wrangler/
+*.log
+*.env*
