@@ -2523,3 +2523,113 @@ main {
     transition: none;
   }
 }
+
+/* --- NEW LOGO MARK --- */
+.logoBadge {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  border-radius: 10px;
+  overflow: visible;
+}
+
+.logoImage {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(21, 128, 61, 0.22);
+}
+
+/* --- HOME COFFEE PROMINENCE --- */
+.coffeeLabelShort {
+  display: none;
+}
+
+.headerCoffeeBtn {
+  padding: 7px 13px;
+  margin-right: 2px;
+}
+
+.supportStrip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-top: 22px;
+  padding: 14px 16px;
+  border: 1px solid var(--amber-border);
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #fffdf5 0%, var(--amber-soft) 100%);
+}
+
+.supportText {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #78350f;
+}
+
+.supportCoffeeBtn {
+  background: #ffffff;
+  padding: 8px 15px;
+  font-size: 13.5px;
+  box-shadow: 0 1px 2px rgba(146, 64, 14, 0.08);
+}
+
+.supportCoffeeBtn:hover {
+  background: #fef3c7;
+}
+
+.wrap:has(#quizView:not(.hidden)) .headerCoffeeBtn {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .headerCoffeeBtn {
+    padding: 6px 11px;
+    font-size: 12.5px;
+  }
+
+  .coffeeLabelFull {
+    display: none;
+  }
+
+  .coffeeLabelShort {
+    display: inline;
+  }
+
+  .supportStrip {
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 18px;
+  }
+}
+
+
+@media (max-width: 359px) {
+  .top {
+    gap: 8px;
+  }
+
+  .brandBtn,
+  .logoStack {
+    gap: 8px;
+  }
+
+  .logoTitle {
+    font-size: 17px;
+  }
+
+  .topRight {
+    gap: 6px;
+  }
+
+  .headerCoffeeBtn {
+    padding: 6px 9px;
+  }
+
+  .headerCoffeeBtn .coffeeLabelShort {
+    display: none;
+  }
+}

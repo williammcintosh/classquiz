@@ -8,7 +8,12 @@
       name="description"
       content="100% browser-only quiz game for teachers to learn student names from a KAMAR classlist PDF. Nothing is uploaded, stored on any server, or sent to AI."
     />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2316a34a'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800' font-size='34'%3ECQ%3C/text%3E%3C/svg%3E" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
+    <link rel="preload" as="image" href="apple-touch-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <meta name="theme-color" content="#16a34a" />
     <link rel="stylesheet" href="assets/style.css" />
   </head>
   <body>
@@ -18,7 +23,7 @@
           <span class="logoBadge">
             <img
               class="logoImage"
-              src="images/ClassQuizLogo.png"
+              src="favicon.svg"
               alt="Class Quiz"
             />
           </span>
@@ -33,6 +38,7 @@
         </nav>
 
         <div class="topRight">
+          <a class="coffeeBtn headerCoffeeBtn" href="https://buymeacoffee.com/manamaths" target="_blank" rel="noopener noreferrer" aria-label="Shout me a coffee"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2M4 22h13"/></svg><span class="coffeeLabelFull">Shout me a coffee</span><span class="coffeeLabelShort" aria-hidden="true">Coffee</span></a>
           <button
             id="soundToggleBtn"
             class="iconBtn"
@@ -127,6 +133,11 @@
               </div>
             </div>
 
+            <div class="supportStrip">
+              <p class="supportText">Free &amp; open-source. Made by a Kiwi maths teacher.</p>
+              <a class="coffeeBtn supportCoffeeBtn" href="https://buymeacoffee.com/manamaths" target="_blank" rel="noopener noreferrer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 8h13v7a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M17 9h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3v2M12 3v2M4 22h13"/></svg><span>Shout me a coffee</span></a>
+            </div>
+
             <div class="storageBar">
               <div class="storageInfo">
                 <label class="toggleLabel" for="rememberToggle">
@@ -152,6 +163,7 @@
               <h2 class="sectionTitle">Your Classes</h2>
             </div>
             <div id="classList" class="classList"></div>
+
           </div>
 
           <!-- PROCESS PDF VIEW -->
