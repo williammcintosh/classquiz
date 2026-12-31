@@ -2526,18 +2526,38 @@ main {
 
 /* --- NEW LOGO MARK --- */
 .logoBadge {
+  width: 54px;
+  height: 44px;
   background: transparent;
   border: none;
   box-shadow: none;
-  border-radius: 10px;
+  border-radius: 0;
   overflow: visible;
 }
 
+.logoPicture {
+  display: block;
+  width: 100%;
+  line-height: 0;
+}
+
 .logoImage {
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  box-shadow: 0 2px 6px rgba(21, 128, 61, 0.22);
+  display: block;
+  width: 54px;
+  height: auto;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+@media (max-width: 480px) {
+  .logoBadge,
+  .logoImage {
+    width: 46px;
+  }
+
+  .logoBadge {
+    height: 38px;
+  }
 }
 
 /* --- HOME COFFEE PROMINENCE --- */
