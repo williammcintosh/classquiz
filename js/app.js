@@ -440,11 +440,11 @@ function updateStorageUi() {
   const hasClasses = store.listClasses().length > 0;
   if (store.rememberOnDevice) {
     storageStatusText.textContent =
-      "Saved locally in this browser (IndexedDB) — cropped photos, names & notes only, never raw PDFs.";
+      "Saved in this browser on this device only. Your original PDF is not stored by ClassQuiz.";
     clearSavedBtn.classList.toggle("hidden", !hasClasses);
   } else {
     storageStatusText.textContent =
-      "Memory-only by default — closing this tab wipes everything.";
+      "Leave unticked to clear your class when you close or refresh this page.";
     clearSavedBtn.classList.add("hidden");
   }
 }

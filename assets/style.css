@@ -2882,3 +2882,11 @@ main {
 @media (max-width: 720px) {
   .reloadSection { padding: 16px; }
 }
+
+.reloadList {
+  margin: 0 0 12px;
+  padding-left: 21px;
+  color: #334155;
+  font-size: 14.5px;
+}
+.reloadList li { margin: 5px 0; }

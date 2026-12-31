@@ -47,25 +47,19 @@
         <section class="stage">
           <div class="pageTitle">About Class Quiz</div>
           <div class="pageSub">
-            A 100% client-side, open-source quiz app for NZ teachers to learn
-            student names fast
+            A free, open-source quiz for New Zealand teachers to learn their students' names.
           </div>
 
           <div class="contentCard">
             <h2>How it works</h2>
             <p>
-              Class Quiz runs entirely inside your web browser using a
-              self-hosted copy of PDF.js. When you choose a KAMAR classlist PDF
-              (Small, Medium, or Large photo layout), the browser extracts
-              student names and cropped photos locally in memory—with zero AI,
-              zero backend servers, and sends no class data.
+              Choose a KAMAR class-list PDF. ClassQuiz reads the names and photos on your device and turns them into quizzes. It uses no AI and never sends your class list to a server.
             </p>
 
             <h2>What it does</h2>
             <ul>
               <li>
-                Matches student photos and names from KAMAR classlist PDFs
-                (Small, Medium, and Large layouts)
+                Matches student photos and names from all 5 KAMAR photo PDF formats
               </li>
               <li>
                 Lets you practise both <strong>Photo → Names</strong> and
@@ -126,7 +120,7 @@
               </figure>
             </div>
 
-            <h2>How to verify that nothing is sent</h2>
+            <h2>How to check that student information stays on your device</h2>
             <ol>
               <li>
                 Open your browser’s <strong>Developer Tools</strong> (F12 or
@@ -138,8 +132,7 @@
                 in DevTools.
               </li>
               <li>
-                Load your classlist PDF and play a full quiz. You will see
-                <strong>0 network requests</strong>.
+                Load your class-list PDF and play a full quiz. You should see <strong>no requests containing student names, photos or your PDF</strong>.
               </li>
             </ol>
 
