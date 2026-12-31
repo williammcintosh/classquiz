@@ -48,7 +48,7 @@
           <h1 class="pageTitle privacyTitle">Student names and photos never leave your computer.</h1>
           <p class="pageSub">
             ClassQuiz reads your class list and runs the quiz entirely in your browser.
-            Nothing about your students is uploaded to classquiz.co.nz or to anyone else.
+            Nothing about your students is sent to classquiz.co.nz or to anyone else.
           </p>
 
           <figure class="privacyFigure" id="how-it-works">
@@ -72,6 +72,13 @@
               <p>The class is saved in this browser, on this computer only. Clear it whenever you like.</p>
             </div>
           </div>
+
+          <section class="reloadSection" id="reloading" aria-labelledby="reloadTitle">
+            <h2 id="reloadTitle">Why you'll need to load your PDF again</h2>
+            <p>Because nothing is ever sent to a server, ClassQuiz has no copy of your class. You'll need to re-load and process your class-list PDF whenever you close or refresh the tab. If you ticked <strong>Remember classes on this device</strong>, your class stays in that browser until you press <strong>Clear saved</strong> or clear your browser's storage and cache. After that, you'll need to re-load the PDF.</p>
+            <p><strong>That small inconvenience adds security.</strong> Your students' names and photos only ever exist on your device, and ClassQuiz can't recover them from a server.</p>
+            <p class="reloadPhone"><strong>On a phone or tablet:</strong> ClassQuiz works on these devices, but you'll need the class-list PDF on that device first. ClassQuiz doesn't copy classes from your computer. Have the PDF ready in Files, Downloads or your school OneDrive or Google Drive app, since KAMAR exports usually happen on a computer.</p>
+          </section>
 
           <section class="proveSection" id="prove-it" aria-labelledby="proveTitle">
             <h2 id="proveTitle" class="privacyHeading">Prove it yourself</h2>
@@ -102,7 +109,7 @@
                   <li>Load a class-list PDF from your computer and play a quiz.</li>
                 </ol>
                 <p>You should see no requests carrying student names, photos or your PDF. ClassQuiz itself makes no network requests while doing this. If your browser downloads one of the site's icons, that is only a separate download of an image file.</p>
-                <p>ClassQuiz has <strong>no third-party scripts</strong>, no analytics and no tracking. The PDF reader is hosted on this site too. The browser's Content Security Policy allows connections only to this website (<code>connect-src 'self'</code>) and scripts only from this website (<code>script-src 'self'</code>). Connections to this website are used to download app files and the example class, never to upload your class.</p>
+                <p>ClassQuiz has <strong>no third-party scripts</strong>, no analytics and no tracking. The PDF reader is hosted on this site too. The browser's Content Security Policy allows connections only to this website (<code>connect-src 'self'</code>) and scripts only from this website (<code>script-src 'self'</code>). Connections to this website are used to download app files and the example class, never to send your class.</p>
               </div>
 
               <div class="proveCard">

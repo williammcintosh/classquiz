@@ -2837,3 +2837,48 @@ main {
   }
   #homeView .privacyChip svg { flex: none; }
 }
+
+/* --- RELOADING A CLASS --- */
+.reloadSection {
+  margin-top: 12px;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #fff;
+  scroll-margin-top: 16px;
+}
+.reloadSection h2 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+.reloadSection p {
+  margin: 0 0 10px;
+  color: #334155;
+  font-size: 14.5px;
+}
+.reloadSection .reloadPhone {
+  margin: 12px 0 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+.homeGoodToKnow {
+  margin: 14px 0 0;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface-subtle);
+  color: #475569;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.homeGoodToKnow strong { color: var(--text); }
+.homeGoodToKnow a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 720px) {
+  .reloadSection { padding: 16px; }
+}
