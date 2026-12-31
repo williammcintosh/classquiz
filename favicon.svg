@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-<rect width="64" height="64" rx="14" fill="#15803d"/>
+<rect width="64" height="64" rx="14" fill="#166534"/>
 <defs><clipPath id="card"><rect x="10" y="21" width="42" height="29" rx="3"/></clipPath></defs>
-<rect x="8" y="20" width="47" height="36" rx="7" fill="#0c542a"/>
+<rect x="8" y="20" width="47" height="36" rx="7" fill="#14532d"/>
 <rect x="6" y="17" width="47" height="36" rx="7" fill="#ffffff"/>
 <rect x="10" y="21" width="42" height="29" rx="3" fill="#dcfce7"/>
 <g clip-path="url(#card)">
-<path d="M17 51c0-10 6-13 14-13s14 3 14 13z" fill="#15803d"/>
+<path d="M17 51c0-10 6-13 14-13s14 3 14 13z" fill="#166534"/>
 <ellipse cx="31" cy="31" rx="9" ry="10" fill="#ffd6aa"/>
 <path d="M22 30c0-8 4-10 9-10s10 3 10 10c-3-3-6-4-10-4s-6 1-9 4z" fill="#784828"/>
 <circle cx="27.7" cy="32" r="1.5" fill="#0b1020"/>
 <circle cx="34.3" cy="32" r="1.5" fill="#0b1020"/>
 </g>
 <circle cx="48" cy="47" r="13" fill="#ffffff"/>
-<circle cx="48" cy="47" r="10" fill="#16a34a"/>
+<circle cx="48" cy="47" r="10" fill="#166534"/>
 <path d="M43 47l3.5 3.5 6.5-7" fill="none" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

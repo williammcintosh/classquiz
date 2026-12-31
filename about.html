@@ -10,7 +10,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" sizes="180x180" />
     <link rel="preload" as="image" href="apple-touch-icon.png" />
     <link rel="manifest" href="site.webmanifest" />
-    <meta name="theme-color" content="#16a34a" />
+    <meta name="theme-color" content="#166534" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Class Quiz" />
     <meta property="og:title" content="About | Class Quiz" />
@@ -31,8 +31,7 @@
   <body>
     <div class="wrap">
       <header class="top">
-        <div class="topSpacer"></div>
-        <div class="logoStack">
+        <a class="logoStack brandBtn" href="index.html" aria-label="Class Quiz Home">
           <div class="logoBadge">
             <picture class="logoPicture">
               <source media="(prefers-reduced-motion: reduce)" srcset="images/classquiz-flashcard-static.png" />
@@ -46,23 +45,16 @@
             </picture>
           </div>
           <div class="logoTitle">Class Quiz</div>
-        </div>
-        <div class="topSpacer"></div>
+        </a>
+      <nav class="topNav navRow" aria-label="Primary">
+        <a class="navItem" href="index.html">Play</a>
+        <a class="navItem active" aria-current="page" href="about.html">About</a>
+        <a class="navItem" href="privacy.html">Privacy</a>
+        <a class="navItem" href="terms.html">Terms</a>
+      </nav>
+        <div class="topSpacer topSpacerWide" aria-hidden="true"></div>
       </header>
 
-      <nav class="navRow" aria-label="Primary">
-        <a class="pill navLink" href="index.html">App</a>
-        <a class="pill navLink active" href="about.html">About</a>
-        <a class="pill navLink" href="privacy.html">Privacy</a>
-        <a class="pill navLink" href="terms.html">MIT License &amp; Terms</a>
-        <a
-          class="pill navLink"
-          href="https://github.com/williammcintosh/classquiz"
-          target="_blank"
-          rel="noopener noreferrer"
-          >Open Source on GitHub ↗</a
-        >
-      </nav>
 
       <main>
         <section class="stage">

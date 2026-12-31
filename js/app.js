@@ -70,6 +70,10 @@ let streak = 0;
 let bestStreak = 0;
 let lock = false;
 let feedbackTimer = null;
+let pendingFeedbackFn = null;
+let feedbackPaused = false;
+let noteDialogOpen = false;
+let feedbackContinueBtn = null;
 
 // Learn Mode state
 let learnSession = null;
@@ -379,6 +383,61 @@ function clearFeedbackTimer() {
     clearTimeout(feedbackTimer);
     feedbackTimer = null;
   }
+  pendingFeedbackFn = null;
+  feedbackPaused = false;
+  noteDialogOpen = false;
+  if (feedbackContinueBtn) feedbackContinueBtn.classList.add("hidden");
+}
+
+function scheduleFeedback(fn, delay) {
+  if (feedbackTimer) clearTimeout(feedbackTimer);
+  pendingFeedbackFn = fn;
+  if (noteDialogOpen) {
+    // The memory-hook dialog opened before this continuation was scheduled
+    // (Learn Mode schedules it after an async save). Hold it until the dialog closes.
+    feedbackTimer = null;
+    feedbackPaused = true;
+    return;
+  }
+  feedbackPaused = false;
+  if (feedbackContinueBtn) feedbackContinueBtn.classList.add("hidden");
+  feedbackTimer = setTimeout(() => {
+    feedbackTimer = null;
+    const next = pendingFeedbackFn;
+    pendingFeedbackFn = null;
+    if (next) next();
+  }, delay);
+}
+
+function pauseFeedbackForNote() {
+  noteDialogOpen = true;
+  if (feedbackTimer) {
+    clearTimeout(feedbackTimer);
+    feedbackTimer = null;
+  }
+  feedbackPaused = !!pendingFeedbackFn;
+}
+
+function resumeFeedbackAfterNote() {
+  noteDialogOpen = false;
+  if (!feedbackPaused || !pendingFeedbackFn) return;
+  feedbackPaused = false;
+  if (!feedbackContinueBtn) {
+    feedbackContinueBtn = document.createElement("button");
+    feedbackContinueBtn.type = "button";
+    feedbackContinueBtn.id = "feedbackContinueBtn";
+    feedbackContinueBtn.className = "primaryBtn smallBtn feedbackContinueBtn";
+    feedbackContinueBtn.textContent = "Continue →";
+    feedbackContinueBtn.addEventListener("click", () => {
+      const next = pendingFeedbackFn;
+      clearFeedbackTimer();
+      if (next) next();
+    });
+    quizCueBarEl.appendChild(feedbackContinueBtn);
+  }
+  feedbackContinueBtn.classList.remove("hidden");
+  quizCueBarEl.classList.remove("hidden");
+  feedbackContinueBtn.focus();
 }
 
 function stopBlitzTimer() {
@@ -973,7 +1032,7 @@ function showNextLearnStep() {
       learnSession.recordSingleOutcome(step.student.student_id, correct, pickedId);
       await persistLearnState();
       updateLearnHud();
-      feedbackTimer = setTimeout(showNextLearnStep, correct ? 650 : 1250);
+      scheduleFeedback(showNextLearnStep, correct ? 650 : 1250);
     });
     return;
   }
@@ -984,7 +1043,7 @@ function showNextLearnStep() {
       learnSession.recordMatchBoardOutcome(ids, mistakeIds);
       await persistLearnState();
       updateLearnHud();
-      feedbackTimer = setTimeout(showNextLearnStep, 650);
+      scheduleFeedback(showNextLearnStep, 650);
     });
     return;
   }
@@ -994,7 +1053,7 @@ function showNextLearnStep() {
       learnSession.recordSingleOutcome(step.student.student_id, correct);
       await persistLearnState();
       updateLearnHud();
-      feedbackTimer = setTimeout(showNextLearnStep, correct ? 700 : 1400);
+      scheduleFeedback(showNextLearnStep, correct ? 700 : 1400);
     });
   }
 }
@@ -1045,7 +1104,7 @@ function renderMcQuestion(current, direction, onDone, opts = {}) {
   if (isPhotoToName) {
     photoFrame.classList.remove("hidden");
     photoEl.src = current.photoUrl;
-    photoEl.alt = "Student photo";
+    photoEl.alt = "";
     promptTitleEl.textContent = mode === MODE.SPEED_BLITZ ? "Quick! Who is this?" : "Who is this?";
     promptSubEl.textContent = "Tap the matching name (or press 1–" + choices.length + ")";
     nameTargetEl.classList.add("hidden");
@@ -1089,6 +1148,53 @@ function renderMcQuestion(current, direction, onDone, opts = {}) {
   });
 }
 
+// --- FEEDBACK MARKS (tick / cross + label, so results never rely on colour alone) ---
+const SVG_NS = "http://www.w3.org/2000/svg";
+
+function clearFeedbackMarks(root) {
+  root.querySelectorAll(".feedbackMark").forEach((m) => m.remove());
+}
+
+function makeFeedbackMark(kind, label) {
+  const mark = document.createElement("span");
+  mark.className = "feedbackMark " + kind;
+  const svg = document.createElementNS(SVG_NS, "svg");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("fill", "none");
+  svg.setAttribute("stroke", "currentColor");
+  svg.setAttribute("stroke-width", "3.2");
+  svg.setAttribute("stroke-linecap", "round");
+  svg.setAttribute("stroke-linejoin", "round");
+  svg.setAttribute("aria-hidden", "true");
+  svg.setAttribute("focusable", "false");
+  if (kind === "selected") {
+    const dot = document.createElementNS(SVG_NS, "circle");
+    dot.setAttribute("cx", "12");
+    dot.setAttribute("cy", "12");
+    dot.setAttribute("r", "6");
+    dot.setAttribute("fill", "currentColor");
+    dot.setAttribute("stroke", "none");
+    svg.appendChild(dot);
+  } else {
+    const path = document.createElementNS(SVG_NS, "path");
+    path.setAttribute("d", kind === "correct" ? "M5 12.5l4.5 4.5L19 7.5" : "M6 6l12 12M18 6L6 18");
+    svg.appendChild(path);
+  }
+  mark.appendChild(svg);
+  if (label) {
+    const text = document.createElement("span");
+    text.textContent = label;
+    mark.appendChild(text);
+  } else {
+    mark.classList.add(kind === "selected" ? "selectedDot" : "tick");
+    const sr = document.createElement("span");
+    sr.className = "srOnly";
+    sr.textContent = kind === "selected" ? "Selected" : kind === "wrong" ? "Not a match" : "Matched";
+    mark.appendChild(sr);
+  }
+  return mark;
+}
+
 function handleMcGuess(btn, picked, current, direction, onDone) {
   if (lock) return;
   lock = true;
@@ -1099,6 +1205,7 @@ function handleMcGuess(btn, picked, current, direction, onDone) {
     b.disabled = true;
     if (b.dataset.studentId === current.student_id) {
       b.classList.add("correct");
+      b.appendChild(makeFeedbackMark("correct", "Correct answer"));
     }
   }
 
@@ -1109,8 +1216,13 @@ function handleMcGuess(btn, picked, current, direction, onDone) {
     hideCueBar();
   } else {
     btn.classList.add("wrong");
+    btn.appendChild(makeFeedbackMark("wrong", "Your answer"));
     sound.playWrong();
-    setToast(toastEl, `That's ${displayNameOf(current)}`, "bad");
+    setToast(
+      toastEl,
+      `Incorrect. Your answer: ${displayNameOf(picked)}. Correct answer: ${displayNameOf(current)}.`,
+      "bad"
+    );
     showCueBar(current, mode !== MODE.SPEED_BLITZ);
   }
 
@@ -1144,7 +1256,7 @@ function showStandaloneMcQuestion() {
     }
     currentIndex += 1;
     updateQuickHud(currentIndex, quizQueue.length);
-    feedbackTimer = setTimeout(showStandaloneMcQuestion, correct ? 600 : 1200);
+    scheduleFeedback(showStandaloneMcQuestion, correct ? 600 : 1200);
   });
 }
 
@@ -1182,7 +1294,8 @@ function startFindRoomWave() {
     photoWrap.className = "roomSeatPhoto";
     const img = document.createElement("img");
     img.src = s.photoUrl;
-    img.alt = "Student in classroom";
+    img.alt = "";
+    btn.setAttribute("aria-label", "Seat " + (waveStudents.indexOf(s) + 1) + " of " + waveStudents.length);
     photoWrap.appendChild(img);
     btn.appendChild(photoWrap);
 
@@ -1214,6 +1327,11 @@ function handleFindRoomTap(clicked, btn) {
     btn.classList.remove("wrong");
     btn.classList.add("found");
     btn.disabled = true;
+    if (btn._wrongTimer) {
+      clearTimeout(btn._wrongTimer);
+      btn._wrongTimer = null;
+    }
+    btn.querySelectorAll(".roomSeatReveal, .roomSeatError").forEach((el) => el.remove());
 
     const check = document.createElement("span");
     check.className = "roomSeatCheck";
@@ -1228,7 +1346,7 @@ function handleFindRoomTap(clicked, btn) {
     if (roomRemainingTargets.length === 0) {
       lock = true;
       roomWaveIndex += 1;
-      feedbackTimer = setTimeout(startFindRoomWave, 550);
+      scheduleFeedback(startFindRoomWave, 550);
     } else {
       roomCurrentTarget = roomRemainingTargets[0];
       updateFindRoomPrompt();
@@ -1247,13 +1365,22 @@ function handleFindRoomTap(clicked, btn) {
 
     const existingReveal = btn.querySelector(".roomSeatReveal");
     if (existingReveal) existingReveal.remove();
+    btn.querySelectorAll(".roomSeatError").forEach((el) => el.remove());
+    if (btn._wrongTimer) clearTimeout(btn._wrongTimer);
+    const cross = makeFeedbackMark("wrong", "");
+    cross.classList.remove("feedbackMark", "tick");
+    cross.classList.add("roomSeatError");
+    cross.querySelector(".srOnly")?.remove();
+    btn.appendChild(cross);
     const reveal = document.createElement("div");
     reveal.className = "roomSeatReveal";
     reveal.textContent = displayNameOf(clicked);
     btn.appendChild(reveal);
-    setTimeout(() => {
+    btn._wrongTimer = setTimeout(() => {
+      btn._wrongTimer = null;
       btn.classList.remove("wrong");
       reveal.remove();
+      cross.remove();
     }, 1100);
 
     setToast(toastEl, `That's ${displayNameOf(clicked)} — keep looking for ${displayNameOf(roomCurrentTarget)}`, "bad");
@@ -1354,7 +1481,7 @@ function showSpeedBlitzQuestion() {
       correctEl.textContent = String(correctCount);
       updateStreakUi(streak);
       currentIndex += 1;
-      feedbackTimer = setTimeout(showSpeedBlitzQuestion, correct ? 320 : 680);
+      scheduleFeedback(showSpeedBlitzQuestion, correct ? 320 : 680);
     },
     { choiceCount: 4 }
   );
@@ -1379,6 +1506,7 @@ function showNextFlashcard() {
   flashcardFrontEl.classList.remove("hidden");
   flashcardBackEl.classList.add("hidden");
   flashcardActionsEl.classList.add("hidden");
+  flashcardNoteBtn.classList.add("hidden");
 
   flashcardPhotoEl.src = flashCurrent.photoUrl;
   flashcardBackPhotoEl.src = flashCurrent.photoUrl;
@@ -1411,6 +1539,7 @@ function flipFlashcard() {
   flashcardFrontEl.classList.add("hidden");
   flashcardBackEl.classList.remove("hidden");
   flashcardActionsEl.classList.remove("hidden");
+  flashcardNoteBtn.classList.remove("hidden");
 }
 
 function answerFlashcard(gotIt) {
@@ -1438,7 +1567,7 @@ function answerFlashcard(gotIt) {
   }
 
   updateQuickHud(flashClearedCount, flashTotalUnique);
-  feedbackTimer = setTimeout(showNextFlashcard, 260);
+  scheduleFeedback(showNextFlashcard, 260);
 }
 
 // --- LOOKALIKE SHOWDOWN ---
@@ -1504,6 +1633,7 @@ async function handleShowdownGuess(btn, picked, item) {
     if (rev) rev.textContent = displayNameOf(stu);
     if (b.dataset.studentId === item.target.student_id) {
       b.classList.add("correct");
+      b.appendChild(makeFeedbackMark("correct", "Correct answer"));
     }
   }
 
@@ -1516,11 +1646,12 @@ async function handleShowdownGuess(btn, picked, item) {
     hideCueBar();
   } else {
     btn.classList.add("wrong");
+    btn.appendChild(makeFeedbackMark("wrong", "Your answer"));
     streak = 0;
     sound.playWrong();
     addWrongUnique(item.target);
     showdownPairMistakes.set(item.pairKey, (showdownPairMistakes.get(item.pairKey) || 0) + 1);
-    setToast(toastEl, `Look closely — that's ${displayNameOf(picked)}`, "bad");
+    setToast(toastEl, `Incorrect. Your answer: ${displayNameOf(picked)}. Correct answer: ${displayNameOf(item.target)}.`, "bad");
     showCueBar(item.target, true);
   }
 
@@ -1536,7 +1667,7 @@ async function handleShowdownGuess(btn, picked, item) {
 
   showdownIndex += 1;
   updateQuickHud(showdownIndex, showdownQueue.length);
-  feedbackTimer = setTimeout(showNextShowdownQuestion, isCorrect ? 620 : 1200);
+  scheduleFeedback(showNextShowdownQuestion, isCorrect ? 620 : 1200);
 }
 
 async function showShowdownResults() {
@@ -1585,11 +1716,13 @@ function renderMatchBoard(students, onBoardComplete) {
   for (const s of photoOrder) {
     const btn = document.createElement("button");
     btn.className = "matchTile photoTile";
+    btn.setAttribute("aria-pressed", "false");
     btn.type = "button";
     btn.dataset.studentId = s.student_id;
+    btn.setAttribute("aria-label", "Photo " + (photoOrder.indexOf(s) + 1) + " of " + photoOrder.length);
     const img = document.createElement("img");
     img.src = s.photoUrl;
-    img.alt = "Student photo";
+    img.alt = "";
     btn.appendChild(img);
     btn.addEventListener("click", () => handleMatchTileTap("photo", s.student_id, btn, onBoardComplete));
     matchPhotosEl.appendChild(btn);
@@ -1598,6 +1731,7 @@ function renderMatchBoard(students, onBoardComplete) {
   for (const s of nameOrder) {
     const btn = document.createElement("button");
     btn.className = "matchTile";
+    btn.setAttribute("aria-pressed", "false");
     btn.type = "button";
     btn.dataset.studentId = s.student_id;
     btn.textContent = displayNameOf(s);
@@ -1610,24 +1744,36 @@ function handleMatchTileTap(side, studentId, btn, onBoardComplete) {
   if (matchChecking || matchMatchedIds.has(studentId)) return;
   sound.playTap();
 
+  const deselect = (b) => {
+    b.classList.remove("selected");
+    b.setAttribute("aria-pressed", "false");
+    clearFeedbackMarks(b);
+  };
+  const select = (b) => {
+    b.classList.add("selected");
+    b.setAttribute("aria-pressed", "true");
+    clearFeedbackMarks(b);
+    b.appendChild(makeFeedbackMark("selected", ""));
+  };
+
   if (side === "photo") {
     if (matchSelectedPhoto?.btn === btn) {
-      btn.classList.remove("selected");
+      deselect(btn);
       matchSelectedPhoto = null;
       return;
     }
-    if (matchSelectedPhoto) matchSelectedPhoto.btn.classList.remove("selected");
+    if (matchSelectedPhoto) deselect(matchSelectedPhoto.btn);
     matchSelectedPhoto = { id: studentId, btn };
-    btn.classList.add("selected");
+    select(btn);
   } else {
     if (matchSelectedName?.btn === btn) {
-      btn.classList.remove("selected");
+      deselect(btn);
       matchSelectedName = null;
       return;
     }
-    if (matchSelectedName) matchSelectedName.btn.classList.remove("selected");
+    if (matchSelectedName) deselect(matchSelectedName.btn);
     matchSelectedName = { id: studentId, btn };
-    btn.classList.add("selected");
+    select(btn);
   }
 
   if (!matchSelectedPhoto || !matchSelectedName) return;
@@ -1641,8 +1787,14 @@ function handleMatchTileTap(side, studentId, btn, onBoardComplete) {
     matchMatchedIds.add(p.id);
     p.btn.classList.remove("selected");
     n.btn.classList.remove("selected");
+    clearFeedbackMarks(p.btn);
+    clearFeedbackMarks(n.btn);
+    p.btn.setAttribute("aria-pressed", "false");
+    n.btn.setAttribute("aria-pressed", "false");
     p.btn.classList.add("matched");
     n.btn.classList.add("matched");
+    p.btn.appendChild(makeFeedbackMark("correct", ""));
+    n.btn.appendChild(makeFeedbackMark("correct", ""));
     p.btn.disabled = true;
     n.btn.disabled = true;
     matchSelectedPhoto = null;
@@ -1675,17 +1827,25 @@ function handleMatchTileTap(side, studentId, btn, onBoardComplete) {
     sound.playWrong();
     p.btn.classList.remove("selected");
     n.btn.classList.remove("selected");
+    clearFeedbackMarks(p.btn);
+    clearFeedbackMarks(n.btn);
+    p.btn.setAttribute("aria-pressed", "false");
+    n.btn.setAttribute("aria-pressed", "false");
     p.btn.classList.add("wrong");
     n.btn.classList.add("wrong");
+    p.btn.appendChild(makeFeedbackMark("wrong", ""));
+    n.btn.appendChild(makeFeedbackMark("wrong", ""));
     setToast(toastEl, "Not a match — try again", "bad");
 
     setTimeout(() => {
       p.btn.classList.remove("wrong");
       n.btn.classList.remove("wrong");
+      clearFeedbackMarks(p.btn);
+      clearFeedbackMarks(n.btn);
       matchSelectedPhoto = null;
       matchSelectedName = null;
       matchChecking = false;
-    }, 360);
+    }, 900);
   }
 }
 
@@ -1706,7 +1866,7 @@ function showStandaloneMatchRound() {
       if (stu) addWrongUnique(stu);
     }
     matchRoundIndex += 1;
-    feedbackTimer = setTimeout(showStandaloneMatchRound, 500);
+    scheduleFeedback(showStandaloneMatchRound, 500);
   });
 }
 
@@ -1851,7 +2011,7 @@ function showStandaloneTypeQuestion() {
     }
     currentIndex += 1;
     updateQuickHud(currentIndex, quizQueue.length);
-    feedbackTimer = setTimeout(showStandaloneTypeQuestion, correct ? 700 : 1400);
+    scheduleFeedback(showStandaloneTypeQuestion, correct ? 700 : 1400);
   });
 }
 
@@ -2006,6 +2166,32 @@ function launchConfetti() {
 
 // --- MODALS ---
 
+let modalReturnFocus = null;
+const modalCardEl = modalOverlay.querySelector(".modalCard");
+if (modalCardEl && !modalCardEl.hasAttribute("tabindex")) modalCardEl.setAttribute("tabindex", "-1");
+
+function modalFocusables() {
+  return Array.from(
+    modalOverlay.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled), textarea:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])')
+  ).filter((el) => el.offsetParent !== null || el === document.activeElement);
+}
+
+function setModalBackgroundInert(on) {
+  for (const el of document.body.children) {
+    if (el === modalOverlay || el.tagName === "SCRIPT") continue;
+    if (on) el.setAttribute("inert", "");
+    else el.removeAttribute("inert");
+  }
+}
+
+function afterModalOpen() {
+  if (!modalReturnFocus) modalReturnFocus = document.activeElement;
+  setModalBackgroundInert(true);
+  const destructive = modalConfirmBtn.classList.contains("dangerBtn");
+  const first = modalBodyEl.querySelector("input, select, textarea") || (destructive ? modalCancelBtn : modalConfirmBtn);
+  (first || modalCardEl).focus();
+}
+
 function openConfirmModal({ title, body, confirmText = "Confirm", danger = false, onConfirm }) {
   modalTitleEl.textContent = title;
   modalBodyEl.textContent = "";
@@ -2017,6 +2203,7 @@ function openConfirmModal({ title, body, confirmText = "Confirm", danger = false
   modalConfirmHandler = onConfirm;
   modalOverlay.classList.remove("hidden");
   modalOverlay.setAttribute("aria-hidden", "false");
+  afterModalOpen();
 }
 
 function openRenameModal(cls) {
@@ -2025,6 +2212,7 @@ function openRenameModal(cls) {
   const input = document.createElement("input");
   input.type = "text";
   input.className = "inputField";
+  input.setAttribute("aria-label", "Class name");
   input.value = cls.class_name;
   modalBodyEl.appendChild(input);
 
@@ -2044,6 +2232,7 @@ function openRenameModal(cls) {
   };
   modalOverlay.classList.remove("hidden");
   modalOverlay.setAttribute("aria-hidden", "false");
+  afterModalOpen();
   input.focus();
   input.select();
 }
@@ -2066,6 +2255,8 @@ function openNoteModal(classId, student, onSaved) {
   input.className = "inputField";
   input.maxLength = 120;
   input.placeholder = "e.g. front row, glasses";
+  input.id = "noteInput";
+  input.setAttribute("aria-label", "Memory hook");
   input.value = existing;
   modalBodyEl.appendChild(input);
 
@@ -2078,6 +2269,7 @@ function openNoteModal(classId, student, onSaved) {
 
   modalOverlay.classList.remove("hidden");
   modalOverlay.setAttribute("aria-hidden", "false");
+  afterModalOpen();
   input.focus();
   input.select();
 }
@@ -2092,6 +2284,9 @@ function openSettingsModal() {
     const lbl = document.createElement("label");
     lbl.textContent = labelText;
     const sel = document.createElement("select");
+    const selId = "settingSelect" + Math.random().toString(36).slice(2, 8);
+    sel.id = selId;
+    lbl.htmlFor = selId;
     sel.className = "settingSelect";
     for (let n = 2; n <= 8; n++) {
       const opt = document.createElement("option");
@@ -2120,12 +2315,22 @@ function openSettingsModal() {
   };
   modalOverlay.classList.remove("hidden");
   modalOverlay.setAttribute("aria-hidden", "false");
+  afterModalOpen();
 }
 
 function closeModal() {
   modalOverlay.classList.add("hidden");
   modalOverlay.setAttribute("aria-hidden", "true");
   modalConfirmHandler = null;
+  setModalBackgroundInert(false);
+  const back = modalReturnFocus;
+  modalReturnFocus = null;
+  if (back && typeof back.focus === "function" && document.contains(back) && back.getClientRects().length > 0) {
+    back.focus();
+  } else if (feedbackContinueBtn && !feedbackContinueBtn.classList.contains("hidden")) {
+    feedbackContinueBtn.focus();
+  }
+  resumeFeedbackAfterNote();
 }
 
 // --- EVENT WIRING ---
@@ -2287,7 +2492,7 @@ flashGotItBtn.addEventListener("click", () => answerFlashcard(true));
 // Quiz inline memory hook button
 quizAddNoteBtn.addEventListener("click", () => {
   if (!cueTargetStudent) return;
-  clearFeedbackTimer();
+  pauseFeedbackForNote();
   const target = cueTargetStudent;
   openNoteModal(activeClassId, target, () => {
     showCueBar(target, true);
@@ -2335,6 +2540,23 @@ modalOverlay.addEventListener("click", (e) => {
 document.addEventListener("keydown", (e) => {
   if (!modalOverlay.classList.contains("hidden")) {
     if (e.key === "Escape") closeModal();
+    if (e.key === "Tab") {
+      const items = modalFocusables();
+      if (items.length) {
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (!modalOverlay.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        } else if (e.shiftKey && (document.activeElement === first || document.activeElement === modalCardEl)) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+    }
     if (e.key === "Enter" && document.activeElement?.tagName === "INPUT") {
       e.preventDefault();
       modalConfirmBtn.click();
@@ -2346,6 +2568,12 @@ document.addEventListener("keydown", (e) => {
   if (document.activeElement === typeInputEl) return;
 
   if (mode === MODE.FLASHCARDS && !flashcardStageEl.classList.contains("hidden")) {
+    const ae = document.activeElement;
+    const focusedControl = ae && ae !== document.body && ae !== flashcardCardEl ? ae.closest("button, a, input, select, textarea") : null;
+    const focusOnControl = !!focusedControl && focusedControl.getClientRects().length > 0;
+    if ((e.key === " " || e.key === "Enter") && focusOnControl) {
+      return; // let the focused button handle its own activation
+    }
     if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
       if (!flashFlipped) flipFlashcard();
